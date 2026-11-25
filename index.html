@@ -133,16 +133,55 @@ async function loadUser(user){
 async function loadReports(){
  const {data,error}=await sb.from('reports').select('*').order('match_date',{ascending:false});
  if(error){msg('globalMsg','Erro ao carregar relatórios: '+error.message,true);return}
- reports=data||[];$('reportCount').textContent=reports.length;
+ reports=data||[];
  const published=reports.filter(r=>r.published);
+ $('reportCount').textContent=published.length;
  $('daily').innerHTML=published.length?renderReport(published[0],true):'<div class="card"><h2>Ainda não há relatório publicado.</h2><p class="muted">Volta mais tarde para consultar a atualização diária.</p></div>';
  $('history').innerHTML=published.length?published.map(r=>renderReport(r,false)).join(''):'<div class="card">O histórico está vazio.</div>';
 }
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toLocalInput(dt){
+ if(!dt)return '';
+ const d=new Date(dt);
+ if(Number.isNaN(d.getTime()))return '';
+ const pad=n=>String(n).padStart(2,'0');
+ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+window.editReport=(id)=>{
+ const r=reports.find(x=>String(x.id)===String(id));
+ if(!r)return;
+ $('reportId').value=r.id;
+ $('rTitle').value=r.title||'';
+ $('competition').value=r.competition||'';
+ $('matchDate').value=toLocalInput(r.match_date);
+ $('homeTeam').value=r.home_team||'';
+ $('awayTeam').value=r.away_team||'';
+ $('formNotes').value=r.form_notes||'';
+ $('stats').value=r.statistics||'';
+ $('analysis').value=r.analysis||'';
+ $('matchStatus').value=r.match_status||'scheduled';
+ $('published').value=String(Boolean(r.published));
+ $('homeScore').value=r.home_score??'';
+ $('awayScore').value=r.away_score??'';
+ $('formTitle').textContent='Editar relatório';
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='admin'));
+ ['daily','history','admin'].forEach(x=>show(x,x==='admin'));
+ $('formTitle').scrollIntoView({behavior:'smooth'});
+};
+window.deleteReport=async(id)=>{
+ if(!confirm('Tens a certeza de que queres apagar este relatório?'))return;
+ const {error}=await sb.from('reports').delete().eq('id',id);
+ if(error){msg('adminMsg','Erro ao apagar: '+error.message,true);return}
+ if($('reportId').value===String(id))clearForm();
+ msg('adminMsg','Relatório apagado com sucesso.');
+ await loadReports();
+};
 function renderReport(r,full){
- const editBtn=(currentProfile&&currentProfile.role==='admin')?`<button class="secondary" onclick="editReport(${r.id})">Editar</button>`:'';
+ const adminActions=(currentProfile&&currentProfile.role==='admin')
+  ?`<div class="row" style="margin-top:14px"><button class="secondary" onclick="editReport('${esc(r.id)}')">Editar</button><button class="danger" onclick="deleteReport('${esc(r.id)}')">Apagar</button></div>`
+  :'';
  const date=r.match_date?new Date(r.match_date).toLocaleString('pt-PT'):'Data não definida';
- return `<article class="card"><div class="row"><span class="pill">${r.published?'PUBLICADO':'RASCUNHO'}</span><span class="small">${esc(date)}</span></div><h2>${esc(r.title)}</h2><h3>${esc(r.home_team)} <span class="muted">vs</span> ${esc(r.away_team)}</h3><p class="muted">${esc(r.competition||'')}</p>${r.match_status==='completed'?`<div class="stat">${r.home_score??'—'} : ${r.away_score??'—'}</div>`:''}<hr><b>Contexto e forma recente</b><p class="report">${esc(r.form_notes)}</p><b>Indicadores estatísticos</b><p class="report">${esc(r.statistics)}</p>${full?`<b>Análise</b><p class="report">${esc(r.analysis)}</p>`:`<p class="muted">Consulta o relatório diário para a análise completa.</p>`}</article>`;
+ return `<article class="card"><div class="row"><span class="pill">${r.published?'PUBLICADO':'RASCUNHO'}</span><span class="small">${esc(date)}</span></div><h2>${esc(r.title)}</h2><h3>${esc(r.home_team)} <span class="muted">vs</span> ${esc(r.away_team)}</h3><p class="muted">${esc(r.competition||'')}</p>${r.match_status==='completed'?`<div class="stat">${r.home_score??'—'} : ${r.away_score??'—'}</div>`:''}<hr><b>Contexto e forma recente</b><p class="report">${esc(r.form_notes)}</p><b>Indicadores estatísticos</b><p class="report">${esc(r.statistics)}</p>${full?`<b>Análise</b><p class="report">${esc(r.analysis)}</p>`:`<p class="muted">Consulta o relatório diário para a análise completa.</p>`}${adminActions}</article>`;
 }
 async function loadMembers(){
  const {data,error}=await sb.from('profiles').select('id,full_name,role,approved,created_at').order('created_at',{ascending:false});
@@ -162,7 +201,7 @@ $('saveReport').onclick=async()=>{
  if(!payload.title||!payload.home_team||!payload.away_team){msg('adminMsg','Preenche o título e as duas equipas.',true);return}
  const result=id?await sb.from('reports').update(payload).eq('id',id):await sb.from('reports').insert(payload);
  if(result.error){msg('adminMsg',result.error.message,true);return}
- msg('adminMsg','Relatório guardado com sucesso.');clearForm();await loadReports();
+ msg('adminMsg',id?'Relatório atualizado com sucesso.':'Relatório guardado com sucesso.');clearForm();await loadReports();
 };
 function clearForm(){['reportId','rTitle','competition','matchDate','homeTeam','awayTeam','formNotes','stats','analysis','homeScore','awayScore'].forEach(x=>$(x).value='');$('matchStatus').value='scheduled';$('published').value='true';$('formTitle').textContent='Publicar relatório'}
 $('clearForm').onclick=clearForm;
