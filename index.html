@@ -1,352 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mentor de Milhões - Comunidade Vip & Operações com IA</title>
-    <style>
-        :root {
-            --bg-dark: #0f172a;
-            --card-bg: #1e293b;
-            --accent-red: #d97706;
-            --accent-gold: #fbbf24;
-            --accent-gradient: linear-gradient(135deg, #f59e0b, #d97706);
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
-            --btn-green: #22c55e;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-        }
-
-        header {
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 15px 20px;
-            text-align: center;
-            border-bottom: 1px solid #334155;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-title {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px 15px;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: var(--card-bg);
-            border: 1px solid #334155;
-            border-radius: 20px;
-            padding: 30px 20px;
-            text-align: center;
-            margin-bottom: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .badge {
-            background: rgba(251, 191, 36, 0.15);
-            color: var(--accent-gold);
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            text-transform: uppercase;
-        }
-
-        .hero h1 {
-            font-size: 28px;
-            font-weight: 900;
-            margin-bottom: 15px;
-            line-height: 1.3;
-            color: #ffffff;
-        }
-
-        .hero h1 span {
-            color: var(--accent-gold);
-        }
-
-        .hero p {
-            font-size: 16px;
-            color: var(--text-muted);
-            margin-bottom: 25px;
-        }
-
-        /* Currencies / Payment methods */
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin: 20px 0;
-        }
-
-        @media (min-width: 600px) {
-            .feature-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-        }
-
-        .feature-card .icon {
-            font-size: 22px;
-            margin-bottom: 5px;
-            display: block;
-        }
-
-        .feature-card span {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-light);
-        }
-
-        /* CTA Button */
-        .cta-btn {
-            display: inline-block;
-            background: var(--accent-gradient);
-            color: #000;
-            font-size: 18px;
-            font-weight: 800;
-            padding: 16px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            text-transform: uppercase;
-            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            width: 100%;
-            max-width: 380px;
-            margin-top: 10px;
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.6);
-        }
-
-        /* Steps / Guide */
-        .steps-section {
-            background: var(--card-bg);
-            border: 1px solid #334155;
-            border-radius: 20px;
-            padding: 25px 20px;
-            margin-bottom: 25px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--accent-gold);
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-
-        .step-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .step-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            background: rgba(255, 255, 255, 0.02);
-            padding: 15px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .step-num {
-            background: var(--accent-gradient);
-            color: #000;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-
-        .step-content h3 {
-            font-size: 16px;
-            margin-bottom: 4px;
-            color: #fff;
-        }
-
-        .step-content p {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        /* Communities / Games */
-        .games-section {
-            background: var(--card-bg);
-            border: 1px solid #334155;
-            border-radius: 20px;
-            padding: 25px 20px;
-            margin-bottom: 25px;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .game-card {
-            background: rgba(255, 255, 255, 0.03);
-            border-left: 4px solid var(--accent-gold);
-            padding: 15px;
-            border-radius: 8px;
-        }
-
-        .game-card h4 {
-            color: #fff;
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-
-        .game-card p {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .footer {
-            text-align: center;
-            padding: 20px;
-            font-size: 12px;
-            color: var(--text-muted);
-            border-top: 1px solid #334155;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08110c">
+<title>DIRECTOR VIP — Football Intelligence</title>
+<style>
+:root{--bg:#080e0a;--panel:#101a13;--panel2:#15231a;--line:#26382c;--green:#55d889;--muted:#9cafa2;--text:#f2f7f3;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:#07110a;font-weight:750}
+button.secondary{background:#1b2a20;color:#dce9df;border:1px solid var(--line)}button.danger{background:#512323;color:#ffe0e0}
+input,textarea,select{width:100%;background:#0b130e;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);margin:5px 0 12px}
+textarea{min-height:95px;resize:vertical}label{font-size:13px;color:#b8c8bc}a{color:var(--green)}
+.wrap{max-width:1050px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0 18px}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:20px}.brand small{display:block;color:var(--green);font-size:10px;letter-spacing:2px}
+.pill{font-size:11px;border:1px solid #28543a;color:var(--green);border-radius:30px;padding:5px 9px}
+.hero{padding:30px 0 18px}.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:8px 0}.hero p,.muted{color:#a6b6aa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}
+.card h2,.card h3{margin:0 0 9px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#15231a;color:#dbe9df;border:1px solid var(--line)}.tabs button.active{background:var(--green);color:#07110a}
+.hidden{display:none!important}.stat{font-size:25px;font-weight:850}.tag{font-size:11px;background:#183322;color:#8ee8ae;padding:4px 8px;border-radius:20px}
+.notice{padding:12px;border-radius:10px;background:#17271d;color:#c7dfce;border:1px solid #2c4934;margin:10px 0}.error{background:#321d1d;color:#ffd1d1;border-color:#673434}
+footer{color:#718477;text-align:center;font-size:12px;padding:30px 0}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.report{white-space:pre-wrap;color:#c9d7cd}.small{font-size:12px;color:#8fa194}
+@media(max-width:560px){.wrap{padding:14px}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}.top .row{justify-content:flex-end}}
+</style>
 </head>
 <body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">DIRECTOR VIP<small>FOOTBALL INTELLIGENCE</small></div>
+  <div class="row"><span id="connection" class="pill">CONFIGURAÇÃO PENDENTE</span><button id="logout" class="secondary hidden">Sair</button></div>
+</header>
 
-    <header>
-        <div class="header-title">MENTOR DE MILHÕES</div>
-    </header>
+<section id="setup" class="card">
+  <h2>Configurar ligação segura</h2>
+  <p class="muted">Para ativar contas privadas, introduz as credenciais do teu projeto Supabase. Não coloques a chave secreta/service role aqui.</p>
+  <label>Supabase Project URL</label><input id="projectUrl" placeholder="https://xxxxxxxx.supabase.co">
+  <label>Supabase anon/public key</label><input id="anonKey" placeholder="Chave anon/public">
+  <button id="saveConfig">Guardar configuração neste dispositivo</button>
+  <p class="small">A configuração fica guardada apenas neste navegador. A chave anon/public é concebida para uso no frontend; a segurança depende das políticas RLS incluídas.</p>
+</section>
 
-    <div class="container">
-        
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="badge">Plataforma Multimoedas</div>
-            <h1>OPERE EM QUALQUER MOEDA COM <span>INTELIGÊNCIA ARTIFICIAL</span></h1>
-            <p>Jogue Bac Bo, Aviator e jogos de Cassino ao Vivo. Faça levantamentos e depósitos práticos via M-Pesa e e-Mola.</p>
+<section id="auth" class="card hidden">
+  <div class="hero"><span class="pill">ÁREA EXCLUSIVA</span><h1>Inteligência futebolística.</h1><p>Acesso reservado a membros autorizados.</p></div>
+  <div class="formgrid">
+    <div><h3>Entrar</h3><label>Email</label><input id="loginEmail" type="email"><label>Palavra-passe</label><input id="loginPassword" type="password"><button id="loginBtn">Entrar</button></div>
+    <div><h3>Criar conta</h3><label>Nome</label><input id="signupName"><label>Email</label><input id="signupEmail" type="email"><label>Palavra-passe (mínimo 8 caracteres)</label><input id="signupPassword" type="password"><button id="signupBtn" class="secondary">Criar conta</button></div>
+  </div>
+  <div id="authMsg" class="notice hidden"></div>
+</section>
 
-            <!-- Moedas Suportadas -->
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <span class="icon">💶</span>
-                    <span>Euro (€)</span>
-                </div>
-                <div class="feature-card">
-                    <span class="icon">💵</span>
-                    <span>Dólar ($)</span>
-                </div>
-                <div class="feature-card">
-                    <span class="icon">🇿🇦</span>
-                    <span>Rand (R)</span>
-                </div>
-                <div class="feature-card">
-                    <span class="icon">🇲🇿</span>
-                    <span>Metical (MT)</span>
-                </div>
-            </div>
+<section id="pending" class="card hidden">
+  <span class="pill">ACESSO PENDENTE</span><h2>A tua conta foi criada.</h2>
+  <p class="muted">O administrador ainda precisa autorizar o acesso. Contacta o responsável pela plataforma depois de concluir o processo de adesão.</p>
+  <button id="refreshProfile" class="secondary">Verificar novamente</button>
+</section>
 
-            <a href="https://reffpa.com/L?tag=d_5925918m_1599c_&site=5925918&ad=1599" class="cta-btn" target="_blank" rel="noopener">CRIAR CONTA AGORA</a>
-        </section>
-
-        <!-- Como Começar -->
-        <section class="steps-section">
-            <h2 class="section-title">Como Começar e Operar</h2>
-            <div class="step-list">
-                <div class="step-item">
-                    <div class="step-num">1</div>
-                    <div class="step-content">
-                        <h3>Cria a tua Conta</h3>
-                        <p>Clica no botão de registo e escolhe a tua moeda preferida (Euro, Dólar, Metical ou Rand).</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-num">2</div>
-                    <div class="step-content">
-                        <h3>Faz o teu Depósito</h3>
-                        <p>Efetua o teu depósito rápido através do M-Pesa ou e-Mola para libertar o acesso aos jogos.</p>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-num">3</div>
-                    <div class="step-content">
-                        <h3>Pesquisa o Jogo e Opera</h3>
-                        <p>Acede ao Cassino ao Vivo, pesquisa por Bac Bo, Aviator ou Apostas Desportivas e começa a jogar.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Comunidades VIP -->
-        <section class="games-section">
-            <h2 class="section-title">Comunidades de Sinais VIP</h2>
-            <p style="text-align: center; color: var(--text-muted); font-size: 14px;">Entra nas nossas comunidades para ter acesso a operações ao vivo:</p>
-            
-            <div class="games-grid">
-                <div class="game-card">
-                    <h4>🎲 Comunidade Bac Bo</h4>
-                    <p>Sinais gerados através de Inteligência Artificial para aumentar a tua assertividade.</p>
-                </div>
-                <div class="game-card">
-                    <h4>✈️ Comunidade Aviator</h4>
-                    <p>Operações ao vivo e análises completas para jogares nas melhores odds.</p>
-                </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 25px;">
-                <a href="https://reffpa.com/L?tag=d_5925918m_1599c_&site=5925918&ad=1599" class="cta-btn" target="_blank" rel="noopener">Aceder à Plataforma</a>
-            </div>
-        </section>
-
+<section id="app" class="hidden">
+  <div class="hero"><span class="pill">MEMBER AREA</span><h1>Bem-vindo, <span id="memberName">membro</span>.</h1><p>Um espaço reservado para relatórios e acompanhamento estatístico.</p></div>
+  <div class="grid">
+    <div class="card"><div class="muted">Relatórios publicados</div><div class="stat" id="reportCount">0</div></div>
+    <div class="card"><div class="muted">Estado da conta</div><div class="stat" style="font-size:19px;color:var(--green)">ACTIVO</div></div>
+  </div>
+  <div class="tabs">
+    <button class="active" data-tab="daily">Relatório diário</button>
+    <button data-tab="history">Histórico</button>
+    <button id="adminTab" data-tab="admin" class="hidden">Administração</button>
+  </div>
+  <section id="daily"></section>
+  <section id="history" class="hidden"></section>
+  <section id="admin" class="hidden">
+    <div class="card">
+      <h2 id="formTitle">Publicar relatório</h2>
+      <input type="hidden" id="reportId">
+      <label>Título do relatório</label><input id="rTitle" placeholder="Ex.: Relatório diário — análise estatística">
+      <div class="formgrid">
+        <div><label>Competição</label><input id="competition" placeholder="Competição"></div>
+        <div><label>Data e hora do encontro</label><input id="matchDate" type="datetime-local"></div>
+        <div><label>Equipa da casa</label><input id="homeTeam"></div>
+        <div><label>Equipa visitante</label><input id="awayTeam"></div>
+      </div>
+      <label>Forma recente / contexto</label><textarea id="formNotes" placeholder="Regista os dados e a fonte consultada."></textarea>
+      <label>Indicadores estatísticos (texto livre)</label><textarea id="stats" placeholder="Ex.: últimos resultados, médias, remates, posse..."></textarea>
+      <label>Relatório e interpretação</label><textarea id="analysis" placeholder="Explica os dados, limitações e contexto."></textarea>
+      <div class="formgrid">
+        <div><label>Estado do encontro</label><select id="matchStatus"><option value="scheduled">Agendado</option><option value="completed">Concluído</option></select></div>
+        <div><label>Publicação</label><select id="published"><option value="true">Publicado</option><option value="false">Rascunho</option></select></div>
+        <div><label>Resultado casa</label><input id="homeScore" type="number" min="0" placeholder="—"></div>
+        <div><label>Resultado visitante</label><input id="awayScore" type="number" min="0" placeholder="—"></div>
+      </div>
+      <div class="row"><button id="saveReport">Guardar relatório</button><button id="clearForm" class="secondary">Limpar</button></div>
+      <div id="adminMsg" class="notice hidden"></div>
     </div>
+    <div class="card"><h2>Gestão de membros</h2><p class="muted">Aprova ou suspende membros após verificares manualmente a adesão.</p><div id="membersList">A carregar…</div></div>
+  </section>
+</section>
+<div id="globalMsg" class="notice hidden"></div>
+<footer>DIRECTOR VIP · FOOTBALL INTELLIGENCE · Plataforma privada de análise estatística</footer>
+</div>
 
-    <footer class="footer">
-        <p>Avisos: O jogo exige responsabilidade. Conteúdo exclusivo para maiores de +18 anos.</p>
-        <p style="margin-top: 5px;">Página informativa do Mentor de Milhões.</p>
-    </footer>
-
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const DEFAULT_URL='https://ofpeicnikgiuycteaibb.supabase.co';
+const DEFAULT_KEY='sb_publishable_zoHp6EzhcPp_SJplTHvx0w_fSiHOPwY';
+let sb=null, currentUser=null, currentProfile=null, reports=[];
+const $=id=>document.getElementById(id);
+const show=(id,on=true)=>$(id).classList.toggle('hidden',!on);
+function msg(id,text,error=false){$(id).textContent=text;$(id).classList.remove('hidden','error');if(error)$(id).classList.add('error')}
+function config(){return {url:localStorage.getItem('dv_url')||DEFAULT_URL,key:localStorage.getItem('dv_key')||DEFAULT_KEY}}
+function connect(){
+ const c=config();
+ if(!c.url||!c.key){show('setup');show('auth',false);$('connection').textContent='CONFIGURAÇÃO PENDENTE';return}
+ sb=window.supabase.createClient(c.url,c.key);
+ show('setup',false);$('connection').textContent='SUPABASE LIGADO';show('auth');
+ sb.auth.getSession().then(({data})=>{if(data.session)loadUser(data.session.user)});
+ sb.auth.onAuthStateChange((_event,session)=>{if(session)loadUser(session.user);else resetApp()});
+}
+function resetApp(){currentUser=null;currentProfile=null;show('auth');show('app',false);show('pending',false);show('logout',false)}
+async function loadUser(user){
+ currentUser=user;show('auth',false);show('logout',true);
+ const {data,error}=await sb.from('profiles').select('*').eq('id',user.id).single();
+ if(error){msg('globalMsg','Não foi possível carregar o perfil: '+error.message,true);return}
+ currentProfile=data;
+ if(!data.approved){show('pending');show('app',false);return}
+ show('pending',false);show('app');$('memberName').textContent=data.full_name||user.email;
+ $('adminTab').classList.toggle('hidden',data.role!=='admin');
+ await loadReports();
+ if(data.role==='admin')await loadMembers();
+}
+async function loadReports(){
+ const {data,error}=await sb.from('reports').select('*').order('match_date',{ascending:false});
+ if(error){msg('globalMsg','Erro ao carregar relatórios: '+error.message,true);return}
+ reports=data||[];$('reportCount').textContent=reports.length;
+ const published=reports.filter(r=>r.published);
+ $('daily').innerHTML=published.length?renderReport(published[0],true):'<div class="card"><h2>Ainda não há relatório publicado.</h2><p class="muted">Volta mais tarde para consultar a atualização diária.</p></div>';
+ $('history').innerHTML=published.length?published.map(r=>renderReport(r,false)).join(''):'<div class="card">O histórico está vazio.</div>';
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderReport(r,full){
+ const editBtn=(currentProfile&&currentProfile.role==='admin')?`<button class="secondary" onclick="editReport(${r.id})">Editar</button>`:'';
+ const date=r.match_date?new Date(r.match_date).toLocaleString('pt-PT'):'Data não definida';
+ return `<article class="card"><div class="row"><span class="pill">${r.published?'PUBLICADO':'RASCUNHO'}</span><span class="small">${esc(date)}</span></div><h2>${esc(r.title)}</h2><h3>${esc(r.home_team)} <span class="muted">vs</span> ${esc(r.away_team)}</h3><p class="muted">${esc(r.competition||'')}</p>${r.match_status==='completed'?`<div class="stat">${r.home_score??'—'} : ${r.away_score??'—'}</div>`:''}<hr><b>Contexto e forma recente</b><p class="report">${esc(r.form_notes)}</p><b>Indicadores estatísticos</b><p class="report">${esc(r.statistics)}</p>${full?`<b>Análise</b><p class="report">${esc(r.analysis)}</p>`:`<p class="muted">Consulta o relatório diário para a análise completa.</p>`}</article>`;
+}
+async function loadMembers(){
+ const {data,error}=await sb.from('profiles').select('id,full_name,role,approved,created_at').order('created_at',{ascending:false});
+ if(error){$('membersList').textContent='Erro: '+error.message;return}
+ $('membersList').innerHTML=(data||[]).map(m=>`<div class="card"><div class="row"><div><b>${esc(m.full_name||'Sem nome')}</b><div class="small">${esc(m.role)} · ${m.approved?'Aprovado':'Pendente'}</div></div><button class="secondary" onclick="toggleMember('${m.id}',${!m.approved})">${m.approved?'Suspender':'Aprovar'}</button></div></div>`).join('');
+}
+window.toggleMember=async(id,approved)=>{const {error}=await sb.from('profiles').update({approved}).eq('id',id);if(error)alert(error.message);else loadMembers()};
+$('saveConfig').onclick=()=>{localStorage.setItem('dv_url',$('projectUrl').value.trim());localStorage.setItem('dv_key',$('anonKey').value.trim());connect()};
+$('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('loginEmail').value,password:$('loginPassword').value});if(error)msg('authMsg',error.message,true)};
+$('signupBtn').onclick=async()=>{const {data,error}=await sb.auth.signUp({email:$('signupEmail').value,password:$('signupPassword').value,options:{data:{full_name:$('signupName').value}}});if(error)msg('authMsg',error.message,true);else msg('authMsg','Conta criada. Confirma o email, se solicitado. O acesso ficará pendente até aprovação do administrador.')};
+$('logout').onclick=()=>sb.auth.signOut();
+$('refreshProfile').onclick=()=>currentUser&&loadUser(currentUser);
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['daily','history','admin'].forEach(x=>show(x,x===b.dataset.tab))}));
+$('saveReport').onclick=async()=>{
+ const id=$('reportId').value;
+ const payload={title:$('rTitle').value,competition:$('competition').value,match_date:$('matchDate').value||null,home_team:$('homeTeam').value,away_team:$('awayTeam').value,form_notes:$('formNotes').value,statistics:$('stats').value,analysis:$('analysis').value,match_status:$('matchStatus').value,published:$('published').value==='true',home_score:$('homeScore').value===''?null:Number($('homeScore').value),away_score:$('awayScore').value===''?null:Number($('awayScore').value),updated_at:new Date().toISOString()};
+ if(!payload.title||!payload.home_team||!payload.away_team){msg('adminMsg','Preenche o título e as duas equipas.',true);return}
+ const result=id?await sb.from('reports').update(payload).eq('id',id):await sb.from('reports').insert(payload);
+ if(result.error){msg('adminMsg',result.error.message,true);return}
+ msg('adminMsg','Relatório guardado com sucesso.');clearForm();await loadReports();
+};
+function clearForm(){['reportId','rTitle','competition','matchDate','homeTeam','awayTeam','formNotes','stats','analysis','homeScore','awayScore'].forEach(x=>$(x).value='');$('matchStatus').value='scheduled';$('published').value='true';$('formTitle').textContent='Publicar relatório'}
+$('clearForm').onclick=clearForm;
+connect();
+</script>
+</body></html>
