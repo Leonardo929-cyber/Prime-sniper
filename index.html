@@ -3,208 +3,773 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08110c">
-<title>DIRECTOR VIP — Football Intelligence</title>
+<meta name="theme-color" content="#0d1117">
+<title>Director VVIP — Partida Fixa do Dia</title>
 <style>
-:root{--bg:#080e0a;--panel:#101a13;--panel2:#15231a;--line:#26382c;--green:#55d889;--muted:#9cafa2;--text:#f2f7f3;--danger:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:#07110a;font-weight:750}
-button.secondary{background:#1b2a20;color:#dce9df;border:1px solid var(--line)}button.danger{background:#512323;color:#ffe0e0}
-input,textarea,select{width:100%;background:#0b130e;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);margin:5px 0 12px}
-textarea{min-height:95px;resize:vertical}label{font-size:13px;color:#b8c8bc}a{color:var(--green)}
-.wrap{max-width:1050px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0 18px}
-.brand{font-weight:900;letter-spacing:1.4px;font-size:20px}.brand small{display:block;color:var(--green);font-size:10px;letter-spacing:2px}
-.pill{font-size:11px;border:1px solid #28543a;color:var(--green);border-radius:30px;padding:5px 9px}
-.hero{padding:30px 0 18px}.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:8px 0}.hero p,.muted{color:#a6b6aa}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}
-.card h2,.card h3{margin:0 0 9px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#15231a;color:#dbe9df;border:1px solid var(--line)}.tabs button.active{background:var(--green);color:#07110a}
-.hidden{display:none!important}.stat{font-size:25px;font-weight:850}.tag{font-size:11px;background:#183322;color:#8ee8ae;padding:4px 8px;border-radius:20px}
-.notice{padding:12px;border-radius:10px;background:#17271d;color:#c7dfce;border:1px solid #2c4934;margin:10px 0}.error{background:#321d1d;color:#ffd1d1;border-color:#673434}
-footer{color:#718477;text-align:center;font-size:12px;padding:30px 0}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.report{white-space:pre-wrap;color:#c9d7cd}.small{font-size:12px;color:#8fa194}
-@media(max-width:560px){.wrap{padding:14px}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}.top .row{justify-content:flex-end}}
+:root{
+  --bg:#0d1117;
+  --surface:#161b22;
+  --surface-2:#1f2630;
+  --line:#30363d;
+  --text:#f0f6fc;
+  --muted:#9ba3ae;
+  --accent:#2ea043;
+  --accent-text:#ffffff;
+  --gold:#e3b341;
+  --green:#3fb950;
+  --red:#f85149;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:8px;
+  padding:10px 15px;
+  background:var(--accent);
+  color:var(--accent-text);
+  font-weight:700;
+}
+button.secondary{
+  background:var(--surface-2);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+button.danger{
+  background:#3b1619;
+  color:#ffb4b4;
+  border:1px solid #6e262b;
+}
+input,textarea,select{
+  width:100%;
+  background:#0d1117;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 12px;
+  color:var(--text);
+  margin:5px 0 12px;
+}
+textarea{min-height:85px;resize:vertical}
+label{display:block;font-size:13px;color:var(--muted)}
+.wrap{max-width:780px;margin:auto;padding:16px}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0 16px;
+  border-bottom:1px solid var(--line);
+}
+.brand{font-size:20px;font-weight:900;letter-spacing:.4px}
+.pill{
+  font-size:11px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:20px;
+  background:var(--surface-2);
+  color:var(--muted);
+  border:1px solid var(--line);
+}
+.pill.ok{color:var(--green);border-color:#234d2d;background:#112417}
+.page-title{
+  margin:18px 0 12px;
+  font-size:clamp(24px,5vw,32px);
+  font-weight:850;
+  line-height:1.15;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  margin:12px 0;
+}
+.match-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  margin:12px 0;
+}
+.match-meta{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:14px;
+}
+.match-meta strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+.teams-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px;
+  border-radius:10px;
+  background:#0d1117;
+  border:1px solid var(--line);
+  margin-bottom:14px;
+}
+.team-name{
+  flex:1;
+  font-size:16px;
+  font-weight:800;
+  text-align:center;
+}
+.vs-badge{
+  font-size:12px;
+  font-weight:800;
+  color:var(--muted);
+  padding:4px 8px;
+  border-radius:6px;
+  background:var(--surface-2);
+}
+.pick-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px;
+  border-radius:10px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+}
+.pick-label{font-size:12px;color:var(--muted);margin-bottom:2px}
+.pick-value{font-size:16px;font-weight:800}
+.odd-box{
+  text-align:center;
+  min-width:96px;
+  padding:8px 12px;
+  border-radius:8px;
+  background:#0d1117;
+  border:1px solid var(--line);
+}
+.odd-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.odd-num{font-size:20px;font-weight:900;color:var(--gold);line-height:1.2}
+.status-tag{
+  display:inline-block;
+  margin-top:4px;
+  font-size:11px;
+  font-weight:800;
+  padding:2px 8px;
+  border-radius:999px;
+}
+.st-pendente{background:#2a2310;color:var(--gold);border:1px solid #594716}
+.st-green{background:#112918;color:var(--green);border:1px solid #235932}
+.st-red{background:#341518;color:var(--red);border:1px solid #6e262b}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tabs,.day-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button,.day-filters button{
+  background:var(--surface);
+  color:var(--muted);
+  border:1px solid var(--line);
+}
+.tabs button.active,.day-filters button.active{
+  background:var(--accent);
+  color:var(--accent-text);
+  border-color:var(--accent);
+}
+.about-box p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.about-box strong{color:var(--text)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notice{
+  padding:12px;
+  border-radius:8px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  margin:10px 0;
+  font-size:14px;
+}
+.error{background:#341518;border-color:#6e262b;color:#ffb4b4}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 12px}
+@media(max-width:560px){
+  .formgrid{grid-template-columns:1fr}
+  .pick-row{flex-direction:column;align-items:stretch}
+  .odd-box{min-width:0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top">
-  <div class="brand">DIRECTOR VIP<small>FOOTBALL INTELLIGENCE</small></div>
-  <div class="row"><span id="connection" class="pill">CONFIGURAÇÃO PENDENTE</span><button id="logout" class="secondary hidden">Sair</button></div>
-</header>
-
-<section id="setup" class="card">
-  <h2>Configurar ligação segura</h2>
-  <p class="muted">Para ativar contas privadas, introduz as credenciais do teu projeto Supabase. Não coloques a chave secreta/service role aqui.</p>
-  <label>Supabase Project URL</label><input id="projectUrl" placeholder="https://xxxxxxxx.supabase.co">
-  <label>Supabase anon/public key</label><input id="anonKey" placeholder="Chave anon/public">
-  <button id="saveConfig">Guardar configuração neste dispositivo</button>
-  <p class="small">A configuração fica guardada apenas neste navegador. A chave anon/public é concebida para uso no frontend; a segurança depende das políticas RLS incluídas.</p>
-</section>
-
-<section id="auth" class="card hidden">
-  <div class="hero"><span class="pill">ÁREA EXCLUSIVA</span><h1>Inteligência futebolística.</h1><p>Acesso reservado a membros autorizados.</p></div>
-  <div class="formgrid">
-    <div><h3>Entrar</h3><label>Email</label><input id="loginEmail" type="email"><label>Palavra-passe</label><input id="loginPassword" type="password"><button id="loginBtn">Entrar</button></div>
-    <div><h3>Criar conta</h3><label>Nome</label><input id="signupName"><label>Email</label><input id="signupEmail" type="email"><label>Palavra-passe (mínimo 8 caracteres)</label><input id="signupPassword" type="password"><button id="signupBtn" class="secondary">Criar conta</button></div>
-  </div>
-  <div id="authMsg" class="notice hidden"></div>
-</section>
-
-<section id="pending" class="card hidden">
-  <span class="pill">ACESSO PENDENTE</span><h2>A tua conta foi criada.</h2>
-  <p class="muted">O administrador ainda precisa autorizar o acesso. Contacta o responsável pela plataforma depois de concluir o processo de adesão.</p>
-  <button id="refreshProfile" class="secondary">Verificar novamente</button>
-</section>
-
-<section id="app" class="hidden">
-  <div class="hero"><span class="pill">MEMBER AREA</span><h1>Bem-vindo, <span id="memberName">membro</span>.</h1><p>Um espaço reservado para relatórios e acompanhamento estatístico.</p></div>
-  <div class="grid">
-    <div class="card"><div class="muted">Relatórios publicados</div><div class="stat" id="reportCount">0</div></div>
-    <div class="card"><div class="muted">Estado da conta</div><div class="stat" style="font-size:19px;color:var(--green)">ACTIVO</div></div>
-  </div>
-  <div class="tabs">
-    <button class="active" data-tab="daily">Relatório diário</button>
-    <button data-tab="history">Histórico</button>
-    <button id="adminTab" data-tab="admin" class="hidden">Administração</button>
-  </div>
-  <section id="daily"></section>
-  <section id="history" class="hidden"></section>
-  <section id="admin" class="hidden">
-    <div class="card">
-      <h2 id="formTitle">Publicar relatório</h2>
-      <input type="hidden" id="reportId">
-      <label>Título do relatório</label><input id="rTitle" placeholder="Ex.: Relatório diário — análise estatística">
-      <div class="formgrid">
-        <div><label>Competição</label><input id="competition" placeholder="Competição"></div>
-        <div><label>Data e hora do encontro</label><input id="matchDate" type="datetime-local"></div>
-        <div><label>Equipa da casa</label><input id="homeTeam"></div>
-        <div><label>Equipa visitante</label><input id="awayTeam"></div>
-      </div>
-      <label>Forma recente / contexto</label><textarea id="formNotes" placeholder="Regista os dados e a fonte consultada."></textarea>
-      <label>Indicadores estatísticos (texto livre)</label><textarea id="stats" placeholder="Ex.: últimos resultados, médias, remates, posse..."></textarea>
-      <label>Relatório e interpretação</label><textarea id="analysis" placeholder="Explica os dados, limitações e contexto."></textarea>
-      <div class="formgrid">
-        <div><label>Estado do encontro</label><select id="matchStatus"><option value="scheduled">Agendado</option><option value="completed">Concluído</option></select></div>
-        <div><label>Publicação</label><select id="published"><option value="true">Publicado</option><option value="false">Rascunho</option></select></div>
-        <div><label>Resultado casa</label><input id="homeScore" type="number" min="0" placeholder="—"></div>
-        <div><label>Resultado visitante</label><input id="awayScore" type="number" min="0" placeholder="—"></div>
-      </div>
-      <div class="row"><button id="saveReport">Guardar relatório</button><button id="clearForm" class="secondary">Limpar</button></div>
-      <div id="adminMsg" class="notice hidden"></div>
+  <header class="topbar">
+    <div class="brand">Director VVIP</div>
+    <div class="row">
+      <span id="connection" class="pill">A LIGAR</span>
+      <button id="logout" class="secondary hidden">Sair</button>
     </div>
-    <div class="card"><h2>Gestão de membros</h2><p class="muted">Aprova ou suspende membros após verificares manualmente a adesão.</p><div id="membersList">A carregar…</div></div>
+  </header>
+
+  <section id="setup" class="card hidden">
+    <h2>Configurar ligação</h2>
+    <p class="muted">Introduz o URL e a chave pública (anon) do teu projeto Supabase.</p>
+    <label>Supabase Project URL</label><input id="projectUrl" placeholder="https://xxxxxxxx.supabase.co">
+    <label>Supabase anon/public key</label><input id="anonKey" placeholder="Chave anon/public">
+    <button id="saveConfig">Guardar configuração</button>
   </section>
-</section>
-<div id="globalMsg" class="notice hidden"></div>
-<footer>DIRECTOR VIP · FOOTBALL INTELLIGENCE · Plataforma privada de análise estatística</footer>
+
+  <!-- LOGIN VIEW -->
+  <section id="authLogin">
+    <h1 class="page-title">Partida Fixa do Dia</h1>
+
+    <div class="card">
+      <h2 style="margin:0 0 12px">Entrar</h2>
+      <label>E-mail</label>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="seu@email.com">
+      <label>Palavra-passe</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button id="loginBtn" style="width:100%">Entrar</button>
+      <div id="loginMsg" class="notice hidden"></div>
+      <div style="margin-top:14px;text-align:center">
+        <button id="goSignup" type="button" class="secondary" style="width:100%">Criar conta</button>
+      </div>
+    </div>
+
+    <div class="card about-box">
+      <p>
+        A <strong>Equipe de Director VVIP</strong> analisa as melhores oportunidades do dia. É uma equipe formada por profissionais especializados em futebol que seleciona apenas um jogo com altas taxas de acerto, com as odds variando de <strong>2 a 4 ODDS</strong> diariamente.
+      </p>
+    </div>
+  </section>
+
+  <!-- SIGNUP VIEW -->
+  <section id="authSignup" class="hidden">
+    <h1 class="page-title">Criar conta</h1>
+    <div class="card">
+      <label>Nome</label>
+      <input id="signupName" placeholder="O teu nome">
+      <label>E-mail</label>
+      <input id="signupEmail" type="email" autocomplete="email" placeholder="seu@email.com">
+      <label>Palavra-passe (mínimo 8 caracteres)</label>
+      <input id="signupPassword" type="password" autocomplete="new-password" placeholder="••••••••">
+      <button id="signupBtn" style="width:100%">Criar conta</button>
+      <div id="signupMsg" class="notice hidden"></div>
+      <div style="margin-top:12px;text-align:center">
+        <button id="backToLogin" type="button" class="secondary" style="width:100%">Voltar para entrar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDING APPROVAL VIEW -->
+  <section id="pending" class="card hidden">
+    <span class="pill">ACESSO PENDENTE</span>
+    <h2 style="margin:10px 0 6px">Conta criada com sucesso</h2>
+    <p class="muted">O teu acesso está pendente de aprovação pelo administrador.</p>
+    <button id="refreshProfile" class="secondary">Verificar novamente</button>
+  </section>
+
+  <!-- LOGGED-IN APP VIEW -->
+  <section id="app" class="hidden">
+    <h1 class="page-title">Partida Fixa do Dia</h1>
+
+    <div class="tabs">
+      <button class="active" data-tab="daily">Partida Fixa do Dia</button>
+      <button data-tab="history">Histórico</button>
+      <button id="adminTab" data-tab="admin" class="hidden">Administração</button>
+    </div>
+
+    <section id="daily"></section>
+
+    <section id="history" class="hidden">
+      <div class="day-filters">
+        <button data-day="yesterday">Ontem</button>
+        <button class="active" data-day="today">Hoje</button>
+        <button data-day="tomorrow">Amanhã</button>
+      </div>
+      <div id="historyList"></div>
+    </section>
+
+    <section id="admin" class="hidden">
+      <div class="card">
+        <h2 id="formTitle" style="margin:0 0 12px">Publicar partida fixa</h2>
+        <input type="hidden" id="reportId">
+
+        <div class="formgrid">
+          <div>
+            <label>Data e hora do jogo</label>
+            <input id="matchDate" type="datetime-local">
+          </div>
+          <div>
+            <label>Competição</label>
+            <input id="competition" placeholder="Ex.: Liga dos Campeões">
+          </div>
+          <div>
+            <label>Equipa da casa</label>
+            <input id="homeTeam" placeholder="Ex.: Sporting CP">
+          </div>
+          <div>
+            <label>Equipa visitante</label>
+            <input id="awayTeam" placeholder="Ex.: FC Porto">
+          </div>
+        </div>
+
+        <label>Mercado / Prognóstico</label>
+        <input id="rTitle" placeholder="Ex.: Vitória da equipa da casa ou Mais de 1.5 golos">
+
+        <div class="formgrid">
+          <div>
+            <label>Odd</label>
+            <input id="oddValue" type="number" step="0.01" min="1" placeholder="Ex.: 2.35">
+          </div>
+          <div>
+            <label>Estado do resultado</label>
+            <select id="resultStatus">
+              <option value="pendente">Pendente</option>
+              <option value="green">Green</option>
+              <option value="red">Red</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="formgrid">
+          <div>
+            <label>Estado do jogo</label>
+            <select id="matchStatus">
+              <option value="scheduled">Agendado</option>
+              <option value="completed">Concluído</option>
+            </select>
+          </div>
+          <div>
+            <label>Visibilidade</label>
+            <select id="published">
+              <option value="true">Publicado</option>
+              <option value="false">Rascunho</option>
+            </select>
+          </div>
+          <div>
+            <label>Golos casa (opcional)</label>
+            <input id="homeScore" type="number" min="0" placeholder="—">
+          </div>
+          <div>
+            <label>Golos visitante (opcional)</label>
+            <input id="awayScore" type="number" min="0" placeholder="—">
+          </div>
+        </div>
+
+        <label>Análise / Observações (opcional)</label>
+        <textarea id="analysis" placeholder="Notas rápidas sobre o jogo..."></textarea>
+
+        <div class="row">
+          <button id="saveReport">Guardar partida</button>
+          <button id="clearForm" type="button" class="secondary">Limpar</button>
+        </div>
+        <div id="adminMsg" class="notice hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 6px">Gestão de membros</h2>
+        <p class="muted" style="margin:0 0 10px">Aprova ou suspende membros.</p>
+        <div id="membersList">A carregar…</div>
+      </div>
+    </section>
+
+    <div class="card about-box">
+      <p>
+        A <strong>Equipe de Director VVIP</strong> analisa as melhores oportunidades do dia. É uma equipe formada por profissionais especializados em futebol que seleciona apenas um jogo com altas taxas de acerto, com as odds variando de <strong>2 a 4 ODDS</strong> diariamente.
+      </p>
+    </div>
+  </section>
+
+  <div id="globalMsg" class="notice hidden"></div>
+  <footer>Director VVIP</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const DEFAULT_URL='https://ofpeicnikgiuycteaibb.supabase.co';
 const DEFAULT_KEY='sb_publishable_zoHp6EzhcPp_SJplTHvx0w_fSiHOPwY';
-let sb=null, currentUser=null, currentProfile=null, reports=[];
+
+let sb=null, currentUser=null, currentProfile=null, reports=[], currentDayFilter='today';
+
 const $=id=>document.getElementById(id);
 const show=(id,on=true)=>$(id).classList.toggle('hidden',!on);
-function msg(id,text,error=false){$(id).textContent=text;$(id).classList.remove('hidden','error');if(error)$(id).classList.add('error')}
-function config(){return {url:localStorage.getItem('dv_url')||DEFAULT_URL,key:localStorage.getItem('dv_key')||DEFAULT_KEY}}
+
+function msg(id,text,error=false){
+  $(id).textContent=text;
+  $(id).classList.remove('hidden','error');
+  if(error)$(id).classList.add('error');
+}
+
+function config(){
+  return {
+    url:localStorage.getItem('dv_url')||DEFAULT_URL,
+    key:localStorage.getItem('dv_key')||DEFAULT_KEY
+  };
+}
+
+function esc(v){
+  return String(v??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
 function connect(){
- const c=config();
- if(!c.url||!c.key){show('setup');show('auth',false);$('connection').textContent='CONFIGURAÇÃO PENDENTE';return}
- sb=window.supabase.createClient(c.url,c.key);
- show('setup',false);$('connection').textContent='SUPABASE LIGADO';show('auth');
- sb.auth.getSession().then(({data})=>{if(data.session)loadUser(data.session.user)});
- sb.auth.onAuthStateChange((_event,session)=>{if(session)loadUser(session.user);else resetApp()});
+  const c=config();
+  if(!c.url||!c.key){
+    show('setup');
+    show('authLogin',false);
+    show('authSignup',false);
+    $('connection').textContent='PENDENTE';
+    return;
+  }
+  sb=window.supabase.createClient(c.url,c.key);
+  show('setup',false);
+  $('connection').textContent='LIGADO';
+  $('connection').classList.add('ok');
+  show('authLogin');
+  show('authSignup',false);
+
+  sb.auth.getSession().then(({data})=>{
+    if(data.session)loadUser(data.session.user);
+  });
+  sb.auth.onAuthStateChange((_event,session)=>{
+    if(session)loadUser(session.user);
+    else resetApp();
+  });
 }
-function resetApp(){currentUser=null;currentProfile=null;show('auth');show('app',false);show('pending',false);show('logout',false)}
+
+function resetApp(){
+  currentUser=null;
+  currentProfile=null;
+  show('app',false);
+  show('pending',false);
+  show('logout',false);
+  show('authSignup',false);
+  show('authLogin',true);
+}
+
 async function loadUser(user){
- currentUser=user;show('auth',false);show('logout',true);
- const {data,error}=await sb.from('profiles').select('*').eq('id',user.id).single();
- if(error){msg('globalMsg','Não foi possível carregar o perfil: '+error.message,true);return}
- currentProfile=data;
- if(!data.approved){show('pending');show('app',false);return}
- show('pending',false);show('app');$('memberName').textContent=data.full_name||user.email;
- $('adminTab').classList.toggle('hidden',data.role!=='admin');
- await loadReports();
- if(data.role==='admin')await loadMembers();
+  currentUser=user;
+  show('authLogin',false);
+  show('authSignup',false);
+  show('logout',true);
+
+  const {data,error}=await sb.from('profiles').select('*').eq('id',user.id).single();
+  if(error){
+    msg('globalMsg','Erro ao carregar perfil: '+error.message,true);
+    return;
+  }
+  currentProfile=data;
+  if(!data.approved){
+    show('pending',true);
+    show('app',false);
+    return;
+  }
+  show('pending',false);
+  show('app',true);
+  $('adminTab').classList.toggle('hidden',data.role!=='admin');
+  await loadReports();
+  if(data.role==='admin')await loadMembers();
 }
+
+function parseMeta(raw){
+  try{
+    const parsed=JSON.parse(raw||'');
+    if(parsed && typeof parsed==='object' && parsed.__dv){
+      return {
+        odd:parsed.odd||'',
+        result:parsed.result||'pendente',
+        note:parsed.note||''
+      };
+    }
+  }catch(_e){}
+  return {odd:'',result:'pendente',note:raw||''};
+}
+
+function formatDateTime(dt){
+  if(!dt)return 'Data a definir';
+  const d=new Date(dt);
+  if(Number.isNaN(d.getTime()))return 'Data a definir';
+  return d.toLocaleString('pt-PT',{
+    day:'2-digit',month:'2-digit',year:'numeric',
+    hour:'2-digit',minute:'2-digit'
+  });
+}
+
+function sameDay(dateStr,offsetDays){
+  if(!dateStr)return false;
+  const d=new Date(dateStr);
+  if(Number.isNaN(d.getTime()))return false;
+  const target=new Date();
+  target.setHours(0,0,0,0);
+  target.setDate(target.getDate()+offsetDays);
+  const next=new Date(target);
+  next.setDate(next.getDate()+1);
+  return d>=target && d<next;
+}
+
+function renderStatusBadge(status){
+  const st=(status||'pendente').toLowerCase();
+  if(st==='green')return '<span class="status-tag st-green">Green</span>';
+  if(st==='red')return '<span class="status-tag st-red">Red</span>';
+  return '<span class="status-tag st-pendente">Pendente</span>';
+}
+
+function renderMatchCard(r){
+  const meta=parseMeta(r.analysis);
+  const isAdmin=currentProfile && currentProfile.role==='admin';
+  const oddDisplay=meta.odd ? Number(meta.odd).toFixed(2) : '—';
+  const scoreText=(r.match_status==='completed' && (r.home_score!==null || r.away_score!==null))
+    ? ` • Resultado: ${r.home_score??'—'} - ${r.away_score??'—'}`
+    : '';
+
+  const adminButtons=isAdmin
+    ? `<div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+        <div class="row" style="gap:6px">
+          <button class="secondary" style="padding:7px 11px;font-size:12px" onclick="quickResult('${esc(r.id)}','pendente')">Pendente</button>
+          <button class="secondary" style="padding:7px 11px;font-size:12px;color:var(--green)" onclick="quickResult('${esc(r.id)}','green')">Green</button>
+          <button class="secondary" style="padding:7px 11px;font-size:12px;color:var(--red)" onclick="quickResult('${esc(r.id)}','red')">Red</button>
+        </div>
+        <div class="row" style="gap:6px">
+          <button class="secondary" style="padding:7px 12px;font-size:12px" onclick="editReport('${esc(r.id)}')">Editar</button>
+          <button class="danger" style="padding:7px 12px;font-size:12px" onclick="deleteReport('${esc(r.id)}')">Apagar</button>
+        </div>
+      </div>`
+    : '';
+
+  return `
+    <article class="match-card">
+      <div class="match-meta">
+        <strong>${esc(formatDateTime(r.match_date))}${esc(scoreText)}</strong>
+        <span>${esc(r.competition||'Futebol')}</span>
+      </div>
+      <div class="teams-box">
+        <div class="team-name">${esc(r.home_team)}</div>
+        <div class="vs-badge">VS</div>
+        <div class="team-name">${esc(r.away_team)}</div>
+      </div>
+      <div class="pick-row">
+        <div>
+          <div class="pick-label">Prognóstico</div>
+          <div class="pick-value">${esc(r.title)}</div>
+          ${meta.note ? `<div class="small" style="margin-top:4px">${esc(meta.note)}</div>` : ''}
+        </div>
+        <div class="odd-box">
+          <div class="odd-title">Odd</div>
+          <div class="odd-num">${esc(oddDisplay)}</div>
+          ${renderStatusBadge(meta.result)}
+        </div>
+      </div>
+      ${adminButtons}
+    </article>
+  `;
+}
+
 async function loadReports(){
- const {data,error}=await sb.from('reports').select('*').order('match_date',{ascending:false});
- if(error){msg('globalMsg','Erro ao carregar relatórios: '+error.message,true);return}
- reports=data||[];
- const published=reports.filter(r=>r.published);
- $('reportCount').textContent=published.length;
- $('daily').innerHTML=published.length?renderReport(published[0],true):'<div class="card"><h2>Ainda não há relatório publicado.</h2><p class="muted">Volta mais tarde para consultar a atualização diária.</p></div>';
- $('history').innerHTML=published.length?published.map(r=>renderReport(r,false)).join(''):'<div class="card">O histórico está vazio.</div>';
+  const {data,error}=await sb.from('reports').select('*').order('match_date',{ascending:false});
+  if(error){
+    msg('globalMsg','Erro ao carregar partidas: '+error.message,true);
+    return;
+  }
+  reports=data||[];
+  const published=reports.filter(r=>r.published);
+
+  $('daily').innerHTML=published.length
+    ? renderMatchCard(published[0])
+    : '<div class="card"><p class="muted" style="margin:0">Ainda não há partida fixa publicada hoje.</p></div>';
+
+  renderHistoryList();
 }
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function renderHistoryList(){
+  const published=reports.filter(r=>r.published);
+  const offset=currentDayFilter==='yesterday' ? -1 : (currentDayFilter==='tomorrow' ? 1 : 0);
+  const filtered=published.filter(r=>sameDay(r.match_date,offset));
+  const label=currentDayFilter==='yesterday' ? 'ontem' : (currentDayFilter==='tomorrow' ? 'amanhã' : 'hoje');
+
+  $('historyList').innerHTML=filtered.length
+    ? filtered.map(r=>renderMatchCard(r)).join('')
+    : `<div class="card"><p class="muted" style="margin:0">Sem partidas registadas para ${label}.</p></div>`;
+}
+
 function toLocalInput(dt){
- if(!dt)return '';
- const d=new Date(dt);
- if(Number.isNaN(d.getTime()))return '';
- const pad=n=>String(n).padStart(2,'0');
- return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  if(!dt)return '';
+  const d=new Date(dt);
+  if(Number.isNaN(d.getTime()))return '';
+  const pad=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
+
 window.editReport=(id)=>{
- const r=reports.find(x=>String(x.id)===String(id));
- if(!r)return;
- $('reportId').value=r.id;
- $('rTitle').value=r.title||'';
- $('competition').value=r.competition||'';
- $('matchDate').value=toLocalInput(r.match_date);
- $('homeTeam').value=r.home_team||'';
- $('awayTeam').value=r.away_team||'';
- $('formNotes').value=r.form_notes||'';
- $('stats').value=r.statistics||'';
- $('analysis').value=r.analysis||'';
- $('matchStatus').value=r.match_status||'scheduled';
- $('published').value=String(Boolean(r.published));
- $('homeScore').value=r.home_score??'';
- $('awayScore').value=r.away_score??'';
- $('formTitle').textContent='Editar relatório';
- document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='admin'));
- ['daily','history','admin'].forEach(x=>show(x,x==='admin'));
- $('formTitle').scrollIntoView({behavior:'smooth'});
+  const r=reports.find(x=>String(x.id)===String(id));
+  if(!r)return;
+  const meta=parseMeta(r.analysis);
+
+  $('reportId').value=r.id;
+  $('matchDate').value=toLocalInput(r.match_date);
+  $('competition').value=r.competition||'';
+  $('homeTeam').value=r.home_team||'';
+  $('awayTeam').value=r.away_team||'';
+  $('rTitle').value=r.title||'';
+  $('oddValue').value=meta.odd||'';
+  $('resultStatus').value=meta.result||'pendente';
+  $('matchStatus').value=r.match_status||'scheduled';
+  $('published').value=String(Boolean(r.published));
+  $('homeScore').value=r.home_score??'';
+  $('awayScore').value=r.away_score??'';
+  $('analysis').value=meta.note||'';
+  $('formTitle').textContent='Editar partida fixa';
+
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='admin'));
+  ['daily','history','admin'].forEach(x=>show(x,x==='admin'));
+  $('formTitle').scrollIntoView({behavior:'smooth'});
 };
+
+window.quickResult=async(id,nextResult)=>{
+  const r=reports.find(x=>String(x.id)===String(id));
+  if(!r)return;
+  const meta=parseMeta(r.analysis);
+  meta.result=nextResult;
+  const packed=JSON.stringify({__dv:1,odd:meta.odd,result:meta.result,note:meta.note});
+  const {error}=await sb.from('reports').update({analysis:packed}).eq('id',id);
+  if(error){
+    msg('adminMsg','Erro ao atualizar estado: '+error.message,true);
+    return;
+  }
+  await loadReports();
+};
+
 window.deleteReport=async(id)=>{
- if(!confirm('Tens a certeza de que queres apagar este relatório?'))return;
- const {error}=await sb.from('reports').delete().eq('id',id);
- if(error){msg('adminMsg','Erro ao apagar: '+error.message,true);return}
- if($('reportId').value===String(id))clearForm();
- msg('adminMsg','Relatório apagado com sucesso.');
- await loadReports();
+  if(!confirm('Apagar esta partida?'))return;
+  const {error}=await sb.from('reports').delete().eq('id',id);
+  if(error){
+    msg('adminMsg','Erro ao apagar: '+error.message,true);
+    return;
+  }
+  if($('reportId').value===String(id))clearForm();
+  msg('adminMsg','Partida removida.');
+  await loadReports();
 };
-function renderReport(r,full){
- const adminActions=(currentProfile&&currentProfile.role==='admin')
-  ?`<div class="row" style="margin-top:14px"><button class="secondary" onclick="editReport('${esc(r.id)}')">Editar</button><button class="danger" onclick="deleteReport('${esc(r.id)}')">Apagar</button></div>`
-  :'';
- const date=r.match_date?new Date(r.match_date).toLocaleString('pt-PT'):'Data não definida';
- return `<article class="card"><div class="row"><span class="pill">${r.published?'PUBLICADO':'RASCUNHO'}</span><span class="small">${esc(date)}</span></div><h2>${esc(r.title)}</h2><h3>${esc(r.home_team)} <span class="muted">vs</span> ${esc(r.away_team)}</h3><p class="muted">${esc(r.competition||'')}</p>${r.match_status==='completed'?`<div class="stat">${r.home_score??'—'} : ${r.away_score??'—'}</div>`:''}<hr><b>Contexto e forma recente</b><p class="report">${esc(r.form_notes)}</p><b>Indicadores estatísticos</b><p class="report">${esc(r.statistics)}</p>${full?`<b>Análise</b><p class="report">${esc(r.analysis)}</p>`:`<p class="muted">Consulta o relatório diário para a análise completa.</p>`}${adminActions}</article>`;
-}
+
 async function loadMembers(){
- const {data,error}=await sb.from('profiles').select('id,full_name,role,approved,created_at').order('created_at',{ascending:false});
- if(error){$('membersList').textContent='Erro: '+error.message;return}
- $('membersList').innerHTML=(data||[]).map(m=>`<div class="card"><div class="row"><div><b>${esc(m.full_name||'Sem nome')}</b><div class="small">${esc(m.role)} · ${m.approved?'Aprovado':'Pendente'}</div></div><button class="secondary" onclick="toggleMember('${m.id}',${!m.approved})">${m.approved?'Suspender':'Aprovar'}</button></div></div>`).join('');
+  const {data,error}=await sb.from('profiles').select('id,full_name,role,approved,created_at').order('created_at',{ascending:false});
+  if(error){$('membersList').textContent='Erro: '+error.message;return}
+  $('membersList').innerHTML=(data||[]).map(m=>`
+    <div class="card" style="padding:12px;margin:8px 0">
+      <div class="row">
+        <div>
+          <b>${esc(m.full_name||'Sem nome')}</b>
+          <div class="small">${esc(m.role)} · ${m.approved?'Aprovado':'Pendente'}</div>
+        </div>
+        <button class="secondary" onclick="toggleMember('${m.id}',${!m.approved})">${m.approved?'Suspender':'Aprovar'}</button>
+      </div>
+    </div>
+  `).join('');
 }
-window.toggleMember=async(id,approved)=>{const {error}=await sb.from('profiles').update({approved}).eq('id',id);if(error)alert(error.message);else loadMembers()};
-$('saveConfig').onclick=()=>{localStorage.setItem('dv_url',$('projectUrl').value.trim());localStorage.setItem('dv_key',$('anonKey').value.trim());connect()};
-$('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('loginEmail').value,password:$('loginPassword').value});if(error)msg('authMsg',error.message,true)};
-$('signupBtn').onclick=async()=>{const {data,error}=await sb.auth.signUp({email:$('signupEmail').value,password:$('signupPassword').value,options:{data:{full_name:$('signupName').value}}});if(error)msg('authMsg',error.message,true);else msg('authMsg','Conta criada. Confirma o email, se solicitado. O acesso ficará pendente até aprovação do administrador.')};
-$('logout').onclick=()=>sb.auth.signOut();
-$('refreshProfile').onclick=()=>currentUser&&loadUser(currentUser);
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['daily','history','admin'].forEach(x=>show(x,x===b.dataset.tab))}));
-$('saveReport').onclick=async()=>{
- const id=$('reportId').value;
- const payload={title:$('rTitle').value,competition:$('competition').value,match_date:$('matchDate').value||null,home_team:$('homeTeam').value,away_team:$('awayTeam').value,form_notes:$('formNotes').value,statistics:$('stats').value,analysis:$('analysis').value,match_status:$('matchStatus').value,published:$('published').value==='true',home_score:$('homeScore').value===''?null:Number($('homeScore').value),away_score:$('awayScore').value===''?null:Number($('awayScore').value),updated_at:new Date().toISOString()};
- if(!payload.title||!payload.home_team||!payload.away_team){msg('adminMsg','Preenche o título e as duas equipas.',true);return}
- const result=id?await sb.from('reports').update(payload).eq('id',id):await sb.from('reports').insert(payload);
- if(result.error){msg('adminMsg',result.error.message,true);return}
- msg('adminMsg',id?'Relatório atualizado com sucesso.':'Relatório guardado com sucesso.');clearForm();await loadReports();
+
+window.toggleMember=async(id,approved)=>{
+  const {error}=await sb.from('profiles').update({approved}).eq('id',id);
+  if(error)alert(error.message);
+  else loadMembers();
 };
-function clearForm(){['reportId','rTitle','competition','matchDate','homeTeam','awayTeam','formNotes','stats','analysis','homeScore','awayScore'].forEach(x=>$(x).value='');$('matchStatus').value='scheduled';$('published').value='true';$('formTitle').textContent='Publicar relatório'}
+
+$('goSignup').onclick=()=>{show('authLogin',false);show('authSignup',true)};
+$('backToLogin').onclick=()=>{show('authSignup',false);show('authLogin',true)};
+
+$('saveConfig').onclick=()=>{
+  localStorage.setItem('dv_url',$('projectUrl').value.trim());
+  localStorage.setItem('dv_key',$('anonKey').value.trim());
+  connect();
+};
+
+$('loginBtn').onclick=async()=>{
+  const {error}=await sb.auth.signInWithPassword({
+    email:$('loginEmail').value,
+    password:$('loginPassword').value
+  });
+  if(error)msg('loginMsg',error.message,true);
+};
+
+$('signupBtn').onclick=async()=>{
+  const {error}=await sb.auth.signUp({
+    email:$('signupEmail').value,
+    password:$('signupPassword').value,
+    options:{data:{full_name:$('signupName').value}}
+  });
+  if(error)msg('signupMsg',error.message,true);
+  else msg('signupMsg','Conta criada. Confirma o e-mail, se solicitado, e aguarda aprovação.');
+};
+
+$('logout').onclick=()=>sb.auth.signOut();
+$('refreshProfile').onclick=()=>currentUser && loadUser(currentUser);
+
+document.querySelectorAll('[data-tab]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+    ['daily','history','admin'].forEach(x=>show(x,x===b.dataset.tab));
+  });
+});
+
+document.querySelectorAll('[data-day]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-day]').forEach(x=>x.classList.toggle('active',x===b));
+    currentDayFilter=b.dataset.day;
+    renderHistoryList();
+  });
+});
+
+$('saveReport').onclick=async()=>{
+  const id=$('reportId').value;
+  const title=$('rTitle').value.trim();
+  const homeTeam=$('homeTeam').value.trim();
+  const awayTeam=$('awayTeam').value.trim();
+  if(!title || !homeTeam || !awayTeam){
+    msg('adminMsg','Preenche o prognóstico e as duas equipas.',true);
+    return;
+  }
+
+  const packedAnalysis=JSON.stringify({
+    __dv:1,
+    odd:$('oddValue').value.trim(),
+    result:$('resultStatus').value,
+    note:$('analysis').value.trim()
+  });
+
+  const payload={
+    title,
+    competition:$('competition').value.trim(),
+    match_date:$('matchDate').value || new Date().toISOString(),
+    home_team:homeTeam,
+    away_team:awayTeam,
+    form_notes:'',
+    statistics:'',
+    analysis:packedAnalysis,
+    match_status:$('matchStatus').value,
+    published:$('published').value==='true',
+    home_score:$('homeScore').value==='' ? null : Number($('homeScore').value),
+    away_score:$('awayScore').value==='' ? null : Number($('awayScore').value)
+  };
+
+  const res=id
+    ? await sb.from('reports').update(payload).eq('id',id)
+    : await sb.from('reports').insert(payload);
+
+  if(res.error){
+    msg('adminMsg',res.error.message,true);
+    return;
+  }
+  msg('adminMsg',id?'Partida atualizada.':'Partida publicada.');
+  clearForm();
+  await loadReports();
+};
+
+function clearForm(){
+  ['reportId','matchDate','competition','homeTeam','awayTeam','rTitle','oddValue','homeScore','awayScore','analysis'].forEach(x=>$(x).value='');
+  $('resultStatus').value='pendente';
+  $('matchStatus').value='scheduled';
+  $('published').value='true';
+  $('formTitle').textContent='Publicar partida fixa';
+}
+
 $('clearForm').onclick=clearForm;
 connect();
 </script>
-</body></html>
+</body>
+</html>
